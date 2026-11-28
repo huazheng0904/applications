@@ -91,13 +91,14 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:10px;bo
         <button id="end" disabled>Finish this answer</button>
       </div>
       <div class="live" id="live" aria-label="Live transcript"></div>
+      <div class="meta" id="srStatus" aria-live="polite"></div>
       <div class="opts">
         <label><input type="checkbox" id="hideQ"> Hide the question until preparation starts</label>
         <label>Questions from <select id="pool"><option value="all">mixed, like the real one</option><option value="solve">problem-solving and estimation</option><option value="story">experience stories</option><option value="why">motivation and engineering</option><option value="think">thinking on your feet</option></select></label>
       </div>
     </div>
     <div>
-      <div class="cam" id="cam"><video id="preview" autoplay muted playsinline></video><div class="badge"><span class="lamp"></span><span id="badge">Camera off</span></div><div class="off" id="camOff">Press "Turn on camera". Chrome will ask to use the camera and microphone.</div></div>
+      <div class="cam" id="cam"><video id="preview" autoplay muted playsinline></video><div class="badge"><span class="lamp"></span><span id="badge">Camera off</span><span id="mic" title="Microphone level" style="display:inline-block;width:46px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden"><span id="micBar" style="display:block;height:100%;width:0;background:#4cd964"></span></span></div><div class="off" id="camOff">Press "Turn on camera". Chrome will ask to use the camera and microphone.</div></div>
       <div class="dial small">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="8"/>
@@ -186,19 +187,31 @@ $("camBtn").addEventListener("click",async()=>{
  off.textContent="Starting camera… If Chrome shows a prompt near the address bar, click Allow.";
  const slow=setTimeout(()=>{if(!stream)off.textContent="Still waiting for the camera. Look for a camera icon or prompt in Chrome's address bar and choose Allow. On a Mac, also check System Settings → Privacy & Security → Camera and Microphone → Google Chrome on."},8000);
  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:true});clearTimeout(slow);
-  $("preview").srcObject=stream;$("preview").play().catch(()=>{});$("camOff").hidden=true;$("badge").textContent="Camera on";$("camBtn").hidden=true;$("go").disabled=false;
+  $("preview").srcObject=stream;$("preview").play().catch(()=>{});startMeter();if(!stream.getAudioTracks().length)$("camOff").hidden=false,$("camOff").textContent="No microphone found: videos will be silent and nothing will be transcribed.";$("camOff").hidden=true;$("badge").textContent="Camera on";$("camBtn").hidden=true;$("go").disabled=false;
   mime=["video/webm;codecs=vp9,opus","video/webm","video/mp4"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
  }catch(e){clearTimeout(slow);const why={NotAllowedError:"Permission was blocked. Click the camera icon left of the address, set Camera and Microphone to Allow, then reload.",NotFoundError:"No camera or microphone was found.",NotReadableError:"Another app is using the camera. Close Zoom, Teams, FaceTime or Photo Booth and try again.",OverconstrainedError:"The camera doesn't support this setting."}[e.name]||"";$("camOff").textContent="The camera couldn't start ("+(e.name||"error")+"). "+why}});
 let srActive=false,srOn=false,graceIdx=-1,graceUntil=0,ansIdx=-1;
 function srTarget(){if(phase==="answer"&&records[i])return records[i];if(Date.now()<graceUntil&&records[graceIdx])return records[graceIdx];return null}
 function srStart(){if(!SR)return;srActive=true;if(!sr){sr=new SR();sr.continuous=true;sr.interimResults=true;sr.lang="en-US";
  sr.onresult=ev=>{const r=srTarget();if(!r)return;let interim="";for(let k=ev.resultIndex;k<ev.results.length;k++){const t=ev.results[k][0].transcript;
-   if(ev.results[k].isFinal){r.text=((r.text||"")+" "+t).trim();saveLog()}else interim+=t}
+   lastResultAt=Date.now();if(ev.results[k].isFinal){r.text=((r.text||"")+" "+t).trim();saveLog()}else interim+=t}
   if(phase==="answer"&&r===records[i])$("live").textContent=((r.text||"")+" "+interim).trim()};
- sr.onstart=()=>{srOn=true};
- sr.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){srActive=false;srOn=false;$("live").textContent="Transcription is blocked: allow the microphone for this site in Chrome."}};
- sr.onend=()=>{srOn=false;if(srActive)setTimeout(()=>{if(srActive){try{sr.start()}catch(e){}}},300)}}
+ sr.onstart=()=>{srOn=true;srStat("Transcription: listening")};
+ sr.onerror=ev=>{lastErr=ev.error;
+  if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){srActive=false;srOn=false;srStat("Transcription is blocked: click the icon left of the address bar and allow the microphone, then reload.")}
+  else if(ev.error==="network")srStat("Transcription lost its connection to Chrome's speech service. Retrying… (check the internet connection)");
+  else if(ev.error==="audio-capture")srStat("Transcription can't hear the microphone. Check that the right mic is selected in Chrome settings.");
+  else if(ev.error!=="no-speech"&&ev.error!=="aborted")srStat("Transcription error: "+ev.error+". Retrying…")};
+ sr.onend=()=>{srOn=false;if(srActive){srStat("Transcription: reconnecting…");setTimeout(()=>{if(srActive){try{sr.start()}catch(e){}}},300)}}}
  try{sr.start()}catch(e){}}
+let lastErr="",lastResultAt=0;
+function srStat(t){const el=$("srStatus");if(el)el.textContent=t}
+setInterval(()=>{if(!srActive||phase!=="answer")return;
+ if(!srOn){try{sr.start()}catch(e){}}
+ else if(Date.now()-lastResultAt>25000&&micLevel>0.04){try{sr.onend=null;sr.abort()}catch(e){}sr=null;srOn=false;srStart();srStat("Transcription: restarted")}},5000);
+let micLevel=0;
+function startMeter(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(stream);const an=ac.createAnalyser();an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.fftSize);
+ (function loop(){an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const x=(v-128)/128;sum+=x*x}micLevel=Math.sqrt(sum/buf.length);const b=document.getElementById("micBar");if(b)b.style.width=Math.min(100,micLevel*400)+"%";requestAnimationFrame(loop)})()}catch(e){}}
 function srStop(){srActive=false;if(sr){try{sr.stop()}catch(e){}}}
 function recStart(){chunks=[];try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(1000)}catch(e){recorder=null}
  $("cam").classList.add("rec");$("badge").textContent="REC";
@@ -224,7 +237,7 @@ function prep(){const s=SLOTS[i];$("step").textContent="Question "+s.n+" of 4";$
  setPhase("prep","Preparing: "+fmt(s.prep));$("skip").disabled=false;$("end").disabled=true;beep(660);
  run(s.prep,"to prepare",answer)}
 function answer(){const s=SLOTS[i];setPhase("answer","Recording: answer now");$("skip").disabled=true;$("end").disabled=false;beep(880);
- startAns=Date.now();recStart();run(s.ans,"to answer",finish)}
+ startAns=Date.now();lastResultAt=Date.now();recStart();run(s.ans,"to answer",finish)}
 async function finish(){clearInterval(tick);const cur=i;if(records[cur])records[cur].used=Math.min(SLOTS[cur].ans,Math.round((Date.now()-startAns)/1000));phase="saving";$("end").disabled=true;beep(440);
  const blob=await recStop();saveLog();if(records[cur]&&blob&&blob.size){records[cur].blob=blob;records[cur].video=URL.createObjectURL(blob)}
  if(i<2){i++;$("step").textContent="Next question";setPhase("gap","Next question starts in 3 seconds");$("end").disabled=true;
