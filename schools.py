@@ -256,7 +256,7 @@ def us(slug, short, name, deadline, date_iso, testing, supp, applying, summary, 
 US = [
   us('berkeley', 'UC', 'University of California: Berkeley, UCLA, San Diego', 'Nov 30', '2026-11-30', 'Test-free', 'UC app: 4 of 8 PIQs, 350 words; no recommendations',
      'Applied math at Berkeley and UCLA, Math–CS at San Diego (one UC application, $240)',
-     'The earliest U.S. deadline, and firm. One University of California application covers Berkeley, UCLA and San Diego; it is separate from the Common App, and every campus reads the same PIQs and Additional Comments. Grades and activities are self-reported, there are no recommendations, and test scores are not considered.',
+     'Submitted Nov 28, 2026 (deadline Nov 30): Berkeley, UCLA and San Diego, $240 paid. The earliest U.S. deadline, and firm. One University of California application covers Berkeley, UCLA and San Diego; it is separate from the Common App, and every campus reads the same PIQs and Additional Comments. Grades and activities are self-reported, there are no recommendations, and test scores are not considered.',
      'Applied math at Berkeley and UCLA, matching the academic-subject PIQ; Mathematics–Computer Science at San Diego, which is not on its fall 2027 selective-major list but is a high-interest major. Berkeley and UCLA review only the first-choice major, so the alternate matters only at San Diego, where Math–Applied Science is in the same department and competes for similar seats. Irvine and Davis were dropped on Nov 14: neither beats Waterloo at out-of-state cost. Because all three campuses read the same PIQs, no essay should name a single campus. At Berkeley, applying Undeclared would not affect chances, but naming the major keeps the application and essays consistent; check the L&S high-demand list before submitting, since it changes often. Statistics was considered but sits in the College of Computing, Data Science, and Society, a more selective pool. At UCLA, Mathematics of Computation was replaced with Applied Mathematics to match the essays.',
      [['Personal Insight Questions: answer any 4 of 8 (leadership, creativity, talent, educational opportunity, challenge, academic subject, community, what makes you stand out)', '350 words each']],
      ['Transcript is self-reported: enter every 9th–11th grade course and grade in Academic History, plus senior-year courses in progress. Work from the transcript, not memory, and match it exactly.',
@@ -510,7 +510,7 @@ TOOLS.append(TRANSCRIPT)
 # ---------------------------------------------------------------- Overview data
 TIMELINE = [
   {'d': '2026-11-07', 'c': 'ca', 't': 'OUAC', 's': 'U of T and Waterloo choices', 'lvl': 1},
-  {'d': '2026-11-30', 'c': 'us', 't': 'UC application', 's': 'Berkeley, UCLA, San Diego', 'lvl': 3},
+  {'d': '2026-11-30', 'c': 'us', 't': 'UC application', 's': 'submitted Nov 28', 'lvl': 3},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia', 's': 'ED decision', 'lvl': 1},
   {'d': '2026-12-01', 'c': 'ca', 't': 'U of T ESA', 's': 'and documents, early', 'lvl': 2},
   {'d': '2027-01-01', 'c': 'us', 't': '13 schools', 's': 'due Jan 1–5', 'lvl': 2},
@@ -526,7 +526,7 @@ TIMELINE = [
 NEXT_UP = [
   {'d': '2026-11-07', 'c': 'ca', 't': 'Submit OUAC with U of T and Waterloo choices', 'href': 'uoft.html'},
   {'d': '2026-11-24', 'c': 'ca', 't': 'Finish the U of T ESA and video (target)', 'href': 'uoft.html'},
-  {'d': '2026-11-30', 'c': 'us', 't': 'Submit the UC application (4 campuses)', 'href': 'berkeley.html'},
+  {'d': '2026-11-28', 'c': 'us', 't': 'UC application submitted (Berkeley, UCLA, San Diego)', 'href': 'berkeley.html'},
   {'d': '2026-12-01', 'c': 'ca', 't': 'U of T ESA and documents for early consideration', 'href': 'uoft.html'},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia ED decision (mid-December); Northeastern materials due', 'href': 'columbia.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Submit Harvard, Princeton, Dartmouth, Yale and Cornell', 'href': 'us.html'},
@@ -561,6 +561,14 @@ for _s in US:
                 ['UC Berkeley', 'Mathematics, Applied, B.A. (Letters & Science)', 'Physics, B.A. (not considered at Berkeley)', 'Reach'],
                 ['UCLA', 'Mathematics, Applied (Pre), B.S. (Letters & Science)', 'None: UCLA offers no alternates', 'Reach'],
                 ['UC San Diego', 'Mathematics–Computer Science, B.S.', 'Mathematics–Applied Science, B.S.', 'Target']]}
+        _s['facts'].insert(0, ('Status', 'Submitted Nov 28'))
+        _s['sections'].insert(1, {'h': 'After submitting', 'list': [
+            'Submitted Nov 28, 2026 for Berkeley, UCLA and San Diego; $80 per campus, $240 total, non-refundable. Keep the confirmation email.',
+            'Each campus emails its own applicant-portal login over the coming weeks; decisions and any requests arrive there. Check spam folders too.',
+            'Berkeley may invite some applicants to send letters of recommendation (optional, usually December–January). If invited, line up a teacher before its deadline.',
+            'Report to every campus any change after submitting: a dropped or added senior course, or a grade below C. Confirm Drawing 1 is full-year, since it is the only arts (F) course.',
+            'If the Additional Comments line that the school does not offer AP Physics C turns out to be wrong, send each campus a short correction through its portal.',
+            'Official AP scores only go to the campus he enrolls at, after accepting an offer.']})
         _s['sections'][0]['p'].append('Estimates (Nov 12): as a Canadian citizen without a green card, Haolin is most likely reviewed as an international applicant. Approximate fall 2026 international admit rates: Berkeley about 5%, UCLA about 8%, San Diego about 27% (down from about 31% in 2025). His estimated UC GPA (about 4.29) is at the top of Berkeley\'s admitted middle 50% (4.16–4.28) and above San Diego\'s (4.12–4.28) and his 4.00 unweighted matches UCLA\'s median, so grades put him in range; the river project, PIQs and Additional Comments have to set him apart.')
         _s['sources'] += [('UCLA majors and pre-majors', 'https://admission.ucla.edu/apply/majors'),
                           ('UC campus alternate-major policies (2026)', 'https://admission.universityofcalifornia.edu/counselors/_files/documents/2026-counselor-conference-ada-pdfs/cc_-uc-majors-marketplace_ada.pdf'),
