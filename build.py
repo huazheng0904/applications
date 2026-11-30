@@ -161,7 +161,7 @@ def us_page():
     out += '<section class="block"><h2>Regular Decision</h2><div class="tablewrap"><table class="us-table"><thead><tr><th>Deadline</th><th>School</th><th>Testing</th><th>Supplements</th></tr></thead><tbody>\n'
     for s in US:
         early = ' class="early"' if s.get('early') else ''
-        out += f'<tr{early}><td class="d">{e(s["deadline"])}</td><td><a href="{s["slug"]}.html">{e(s["short"])}</a></td><td>{e(s["testing"])}</td><td>{e(s["supp"])}</td></tr>\n'
+        out += f'<tr{early}><td class="d">{e(s["deadline"])}{(" <span class=\"status\">" + e(s["status"]) + "</span>") if s.get("status") else ""}</td><td><a href="{s["slug"]}.html">{e(s["short"])}</a></td><td>{e(s["testing"])}</td><td>{e(s["supp"])}</td></tr>\n'
     out += '</tbody></table></div></section>\n'
     out += section({'h': 'Write once, adapt everywhere', 'p': ['Most prompts ask for the same few stories. Write each one well once, then cut it to each school\'s limit.'],
                     'table': {'head': ['Core story', 'Where it is used'], 'rows': REUSE}}, 'us', 0)
@@ -192,7 +192,7 @@ def index_page():
             '<h3 class="sub-h">Regular Decision</h3><div class="tablewrap"><table class="us-table"><thead><tr><th>Deadline</th><th>School</th><th>Testing</th><th>Applying to</th></tr></thead><tbody>\n')
     for s in US:
         early = ' class="early"' if s.get('early') else ''
-        out += f'<tr{early}><td class="d">{e(s["deadline"])}</td><td><a href="{s["slug"]}.html">{e(s["short"])}</a></td><td>{e(s["testing"])}</td><td>{e(s["applying"])}</td></tr>\n'
+        out += f'<tr{early}><td class="d">{e(s["deadline"])}{(" <span class=\"status\">" + e(s["status"]) + "</span>") if s.get("status") else ""}</td><td><a href="{s["slug"]}.html">{e(s["short"])}</a></td><td>{e(s["testing"])}</td><td>{e(s["applying"])}</td></tr>\n'
     out += '</tbody></table></div></section>\n'
     for t in TOOLS:
         out += f'<aside class="tools"><div><h2>{e(t["name"])}</h2><p>{e(t["tagline"])}</p></div><a href="{t["slug"]}.html">{e(t.get("cta", "Prep plan"))}</a></aside>\n'

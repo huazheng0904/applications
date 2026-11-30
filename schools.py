@@ -594,6 +594,7 @@ for _s in US:
                 ['UCLA', 'Mathematics, Applied (Pre), B.S. (Letters & Science)', 'None: UCLA offers no alternates', 'Reach'],
                 ['UC San Diego', 'Mathematics–Computer Science, B.S.', 'Mathematics–Applied Science, B.S.', 'Target']]}
         _s['facts'].insert(0, ('Status', 'Submitted Nov 28'))
+        _s['status'] = 'Submitted'
         _s['sections'].insert(1, {'h': 'After submitting', 'list': [
             'Submitted Nov 28, 2026 for Berkeley, UCLA and San Diego; $80 per campus, $240 total, non-refundable. Keep the confirmation email.',
             'Each campus emails its own applicant-portal login over the coming weeks; decisions and any requests arrive there. Check spam folders too.',
