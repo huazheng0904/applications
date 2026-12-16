@@ -187,7 +187,7 @@ def index_page():
                 + f'</dl><a class="go" href="{s["slug"]}.html">{e(s["short"])} plan</a></article>\n')
     out += '</section>\n'
     out += ('<section class="country-sec us" id="us" aria-labelledby="us-h"><div class="country-head"><h2 id="us-h">United States</h2>'
-            f'<p>Columbia (ED) and Northeastern (EA) are in. Of the Regular Decision schools, the UC application (Berkeley, UCLA, San Diego) was submitted Nov 28; the other {len(US) - 1} are due Jan 1–5.</p></div>\n'
+            f'<p>Columbia (ED) deferred to Regular Decision; Northeastern (EA) is in. Of the Regular Decision schools, the UC application (Berkeley, UCLA, San Diego) was submitted Nov 28; the other {len(US) - 1} are due Jan 1–5.</p></div>\n'
             '<h3 class="sub-h">Submitted early</h3>' + early_table() +
             '<h3 class="sub-h">Regular Decision</h3><div class="tablewrap"><table class="us-table"><thead><tr><th>Deadline</th><th>School</th><th>Testing</th><th>Applying to</th></tr></thead><tbody>\n')
     for s in US:
