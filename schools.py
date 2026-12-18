@@ -603,6 +603,7 @@ NEXT_UP = [
   {'d': '2026-12-07', 'c': 'ca', 't': 'Check U of T portal: English exemption, School Profile, AP results', 'href': 'uoft.html'},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia ED: deferred to Regular Decision; Northeastern materials due', 'href': 'columbia.html'},
   {'d': '2026-12-18', 'c': 'us', 't': 'Order SAT score report to Princeton (code 2672); optional this cycle, but sending the 1550', 'href': 'princeton.html'},
+  {'d': '2026-12-18', 'c': 'us', 't': 'Harvard: Common App pages filled in; assign two teachers, then review and submit', 'href': 'harvard.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Submit Harvard, Princeton, Dartmouth, Yale and Cornell', 'href': 'us.html'},
   {'d': '2027-01-04', 'c': 'us', 't': 'Submit MIT, Duke, CMU, Rice, UChicago, Brown, Penn and Stanford', 'href': 'us.html'},
   {'d': '2027-01-10', 'c': 'us', 't': 'UChicago video profile (optional)', 'href': 'uchicago.html'},
@@ -656,3 +657,21 @@ for _s in US:
                           ('UC San Diego admissions FAQ (college ranking)', 'https://admissions.ucsd.edu/faq/'),
                           ('UC San Diego fall 2026 admit rates by residency (UCOP preliminary)', 'https://collegewise.com/blog/uc-san-diego-acceptance-rates'),
                           ('UC San Diego fall 2026 student profile', 'https://admissions.ucsd.edu/freshmen')]
+
+
+# Harvard: Common App progress (Dec 18)
+for _s in US:
+    if _s['slug'] == 'harvard':
+        _s['status'] = 'In progress'
+        _s['summary'] = ('Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required. '
+                         'Dec 18: the Harvard pages of the Common App are filled in through Short Answers; Haolin still assigns two teachers and does the final review and submit.')
+        _s['facts'].insert(0, ('Status', 'In progress (Dec 18)'))
+        _s['sections'].insert(0, {'h': 'Current status (Dec 18, 2026)',
+            'table': {'head': ['Common App page', 'Status', 'Who'], 'rows': [
+                ['Family', 'Filled in to match the main Common App Family section', 'Done'],
+                ['Other Information', 'Residence history and the standard questions answered', 'Done'],
+                ['U.S. Military Veterans', 'Answered', 'Done'],
+                ['Short Answers', 'All five entered from the Harvard Essays doc (92 to 149 words each)', 'Done'],
+                ['Recommenders and FERPA', 'FERPA release and counselor set; the two required teachers are not assigned yet', 'Haolin'],
+                ['Review and submit', 'Read every page, then submit and pay the fee', 'Haolin']],
+              'key': [4, 5]}})
