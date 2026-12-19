@@ -491,7 +491,6 @@ EARLY = [
         ['Dec 15', 'Deferred to Regular Decision'],
         ['By Jan 15', 'Upload a letter in the status portal: continued interest, plus new academic and other accomplishments since Nov 1'],
         ['When available', 'School sends mid-year grades'],
-        ['Jan 1\u20135', 'Submit the other Regular Decision applications'],
         ['Spring', 'Final decision']]},
       'note': 'Columbia says deferred Early Decision candidates have been admitted at a rate comparable to its overall acceptance rate.'},
      {'h': 'Checklist', 'check': ['Application submitted by Nov 1', 'Portal checked: all documents received', 'Financial aid documents in, if applying for aid', 'Interview completed, if offered', 'Decision checked in mid-December', 'Letter of continued interest uploaded by Jan 15', 'Counselor asked to send mid-year grades']},
