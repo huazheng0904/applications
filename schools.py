@@ -603,7 +603,7 @@ NEXT_UP = [
   {'d': '2026-12-07', 'c': 'ca', 't': 'Check U of T portal: English exemption, School Profile, AP results', 'href': 'uoft.html'},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia ED: deferred to Regular Decision; Northeastern materials due', 'href': 'columbia.html'},
   {'d': '2026-12-18', 'c': 'us', 't': 'Order SAT score report to Princeton (code 2672); optional this cycle, but sending the 1550', 'href': 'princeton.html'},
-  {'d': '2026-12-18', 'c': 'us', 't': 'Harvard: Common App pages filled in; assign two teachers, then review and submit', 'href': 'harvard.html'},
+  {'d': '2026-12-18', 'c': 'us', 't': 'Harvard: Common App pages filled in and teachers assigned; confirm the teacher forms reached Harvard, then review and submit', 'href': 'harvard.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Submit Harvard, Princeton, Dartmouth, Yale and Cornell', 'href': 'us.html'},
   {'d': '2027-01-04', 'c': 'us', 't': 'Submit MIT, Duke, CMU, Rice, UChicago, Brown, Penn and Stanford', 'href': 'us.html'},
   {'d': '2027-01-10', 'c': 'us', 't': 'UChicago video profile (optional)', 'href': 'uchicago.html'},
@@ -672,6 +672,6 @@ for _s in US:
                 ['Other Information', 'Residence history and the standard questions answered', 'Done'],
                 ['U.S. Military Veterans', 'Answered', 'Done'],
                 ['Short Answers', 'All five entered from the Harvard Essays doc (92 to 149 words each)', 'Done'],
-                ['Recommenders and FERPA', 'FERPA release and counselor set; the two required teachers are not assigned yet', 'Haolin'],
+                ['Recommenders and FERPA', 'FERPA release and counselor set; two teachers assigned Dec 18 (English and Computer Science)', 'Done'],
                 ['Review and submit', 'Read every page, then submit and pay the fee', 'Haolin']],
               'key': [4, 5]}})
