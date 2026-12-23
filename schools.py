@@ -477,6 +477,24 @@ US = [
       ['Five things important to you', '50 words']],
      [],
      [('Stanford prompts', 'https://www.collegetransitions.com/blog/stanford-supplemental-essay-prompts/'), ('Stanford deadline and testing', 'https://waf.collegedata.com/college-search/stanford-university/admission')]),
+  us('gatech', 'Georgia Tech', 'Georgia Institute of Technology', 'Jan 6', '2027-01-06', 'SAT/ACT required; best sections combined', 'None: Common App essay only',
+     'Major not chosen yet',
+     'Regular Decision is due Jan 6; documents and self-reported test scores by Jan 22; decisions in mid-March. Georgia Tech dropped its own short-answer question this cycle, so the Common App personal essay is the only essay.',
+     'Decide: the Common App asks for an intended major and allows a second major of interest. Georgia Tech does not admit to a specific major, but it reads the application for interest in and preparation for the one listed. Options that match the other applications: Mathematics, Environmental or Civil Engineering, or Computer Science. If Computer Science is the goal, list it first: admitted students cannot confirm into it later if they applied under another major.',
+     [['Common App personal essay (no Georgia Tech supplement)', '650 words'],
+      ['Optional Common App sections: Responsibilities and Circumstances; Additional Information', 'Optional']],
+     ['Test scores: self-report in the Common App or the admission portal by Jan 22. Official scores are needed only if enrolling (SAT code 5248).',
+      'Transcript and other school documents by Jan 22. Regular Decision applicants also send an updated transcript with fall senior grades.',
+      'Application fee: $75, or $85 for international applicants'],
+     [('Georgia Tech first-year deadlines', 'https://admission.gatech.edu/first-year/deadlines'),
+      ('Personal essays', 'https://admission.gatech.edu/first-year/personal-essays'),
+      ('Supplemental essay removed for 2026-27', 'https://news.em.gatech.edu/2026/07/29/admission-supplemental-essay/'),
+      ('Standardized tests', 'https://admission.gatech.edu/first-year/standardized-tests'),
+      ('Major selection', 'https://admission.gatech.edu/first-year/major-selection'),
+      ('Computer Science restriction (major confirmation)', 'https://admission.gatech.edu/first-year/major-confirmation'),
+      ('Application fee', 'https://exceptionalgrad.com/georgia-tech-supplemental-essays/')],
+     extra_check=['Add Georgia Tech to the Common App and select Regular Decision, Fall 2027', 'Choose the intended major and a second major of interest', 'Ask the counselor to send the transcript and school documents by Jan 22'],
+     essay_note='Georgia Tech details checked Dec 23, 2026.'),
 ]
 
 
@@ -582,7 +600,7 @@ TIMELINE = [
   {'d': '2026-11-30', 'c': 'us', 't': 'UC application', 's': 'submitted Nov 28', 'lvl': 3},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia', 's': 'ED deferred', 'lvl': 1},
   {'d': '2026-11-30', 'c': 'ca', 't': 'U of T ESA', 's': 'submitted Nov 30', 'lvl': 2},
-  {'d': '2027-01-01', 'c': 'us', 't': '13 schools', 's': 'due Jan 1–5', 'lvl': 2},
+  {'d': '2027-01-01', 'c': 'us', 't': '14 schools', 's': 'due Jan 1–6', 'lvl': 2},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia', 's': 'letter due', 'lvl': 2},
   {'d': '2027-01-15', 'c': 'ca', 't': 'U of T final', 's': 'McGill submitted Dec 8', 'lvl': 1},
   {'d': '2027-01-15', 'c': 'ca', 't': 'Waterloo Engineering', 's': 'OUAC deadline', 'lvl': 3},
@@ -605,12 +623,14 @@ NEXT_UP = [
   {'d': '2026-12-18', 'c': 'us', 't': 'Harvard: Common App pages filled in and teachers assigned; confirm the teacher forms reached Harvard, then review and submit', 'href': 'harvard.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Submit Harvard, Princeton, Dartmouth, Yale and Cornell', 'href': 'us.html'},
   {'d': '2027-01-04', 'c': 'us', 't': 'Submit MIT, Duke, CMU, Rice, UChicago, Brown, Penn and Stanford', 'href': 'us.html'},
+  {'d': '2027-01-06', 'c': 'us', 't': 'Submit Georgia Tech', 'href': 'gatech.html'},
   {'d': '2027-01-10', 'c': 'us', 't': 'UChicago video profile (optional)', 'href': 'uchicago.html'},
   {'d': '2026-12-08', 'c': 'ca', 't': 'Done: McGill application submitted', 'href': 'mcgill.html'},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia letter of continued interest (upload in status portal)', 'href': 'columbia.html'},
   {'d': '2027-01-15', 'c': 'ca', 't': 'U of T final deadline (McGill already submitted)', 'href': 'mcgill.html'},
   {'d': '2027-01-19', 'c': 'us', 't': 'Cornell recommendations and mid-year grades', 'href': 'cornell.html'},
   {'d': '2027-01-21', 'c': 'ca', 't': 'McGill Major Entrance Scholarship', 'href': 'mcgill.html'},
+  {'d': '2027-01-22', 'c': 'us', 't': 'Georgia Tech documents and self-reported test scores', 'href': 'gatech.html'},
   {'d': '2027-02-15', 'c': 'us', 't': 'Northeastern Early Action decision', 'href': 'northeastern.html'},
   {'d': '2027-01-15', 'c': 'ca', 't': 'Waterloo Engineering OUAC deadline', 'href': 'waterloo.html'},
   {'d': '2027-02-01', 'c': 'ca', 't': 'Waterloo AIF, video interview and documents', 'href': 'waterloo.html'},
@@ -674,3 +694,11 @@ for _s in US:
                 ['Recommenders and FERPA', 'FERPA release and counselor set; two teachers assigned Dec 18 (English and Computer Science)', 'Done'],
                 ['Review and submit', 'Read every page, then submit and pay the fee', 'Haolin']],
               'key': [4, 5]}})
+
+
+# Georgia Tech has no supplement, so drop the generic supplement and major-choice items
+for _s in US:
+    if _s['slug'] == 'gatech':
+        _s['sections'][1]['h'] = 'Essays'
+        _s['sections'][-1]['check'] = [c for c in _s['sections'][-1]['check'] if c not in GENERIC_US_CHECK[:3]]
+        _s['sections'][-1]['check'].insert(3, 'Self-report SAT scores by Jan 22')
