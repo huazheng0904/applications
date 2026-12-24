@@ -385,13 +385,17 @@ US = [
      [],
      [('Yale deadlines', 'https://admissions.yale.edu/application-deadlines'), ('Yale prompts', 'https://www.collegeessayguy.com/blog/yale-supplemental-essay')],
      essay_note='Each answer should add something new, not repeat the Common App personal statement.'),
-  us('cornell', 'Cornell', 'Cornell University', 'Jan 2', '2027-01-02', 'SAT/ACT required', 'Arts & Sciences: 1 × 650 words',
-     'College of Arts & Sciences: Mathematics (applied concentration), Computer Science second',
+  us('cornell', 'Cornell', 'Cornell University', 'Jan 2', '2027-01-02', 'SAT/ACT required', 'Engineering: 2 × 200 + 4 × 100 words',
+     'Duffield College of Engineering: Environmental Engineering',
      'At Cornell you apply to one undergraduate college, and the essays depend on which. The application is due Jan 2; recommendations and mid-year grades by Jan 19.',
-     'College of Arts & Sciences, with Mathematics (Applied Mathematics concentration) as the intended major and Computer Science as the second-choice major (selected in the Common App on Nov 30, 2026; previously Statistical Science). Cornell has no undergraduate applied mathematics major; the applied concentration inside the A&S math major is the closest match, and it lines up with the applied-math choices at Berkeley, UCLA and Waterloo. A&S reads for intellectual curiosity across subjects, so the immigration atlas, the State of the River memo and Water Watch all count toward one story: using data carefully to answer real questions. Switched from the College of Engineering (Environmental, ORIE) on Nov 16, 2026; Cornell admits by college, so only one can be chosen.',
-     [['Arts & Sciences: an intellectual passion and the A&S courses you would use to explore it', '650 words']],
+     'Cornell David A. Duffield College of Engineering, with Environmental Engineering as the anticipated major. It builds on Water Watch and matches the environmental choices at Harvard, Yale and Princeton. Required high school courses are calculus, physics and chemistry: AP Calculus AB and AP Physics 1 this year, AP Chemistry last year. Switched back from the College of Arts & Sciences (Mathematics, Computer Science second) on Dec 24, 2026; Cornell admits by college, so only one can be chosen.',
+     [['Why do you want to study engineering?', '200 words'], ['Why would you love to study at Duffield Engineering?', '200 words'],
+      ['What brings you joy?', '100 words'], ['What will you contribute to the Duffield Engineering community?', '100 words'],
+      ['One especially meaningful activity', '100 words'], ['One award or achievement that has meant the most to you', '100 words'],
+      ['Three words that describe you, and three that describe Duffield Engineering', '30 characters each']],
      ['Two teacher recommendations, counselor recommendation and mid-year grades by Jan 19'],
-     [('Cornell first-year', 'https://admissions.cornell.edu/node/1066'), ('Cornell prompts', 'https://www.collegetransitions.com/blog/cornell-supplemental-essay-prompts/')]),
+     [('Cornell Engineering applicants', 'https://admissions.cornell.edu/first-year-duffield-engineering-applicants'), ('Cornell Fall 2027 essay questions', 'https://faq.enrollment.cornell.edu/kb/article/479-what-are-the-essay-questions-for-the-fall-2027-application/')],
+     essay_note='Cornell essay prompts checked Dec 24, 2026.'),
   us('mit', 'MIT', 'Massachusetts Institute of Technology', 'Jan 4', '2027-01-04', 'SAT/ACT required', 'Own app: 4 × 100–200 + 4 × 40–50 words',
      'MIT; field of interest from a list',
      'MIT uses its own application portal, not the Common App, so activities, honors and essays are re-entered there. Tests must be taken by Dec 31.',
@@ -642,12 +646,12 @@ NEXT_UP = [
 ]
 
 REUSE = [
-  ['An idea or subject that excites you', 'Yale topic essay, Stanford intellectual vitality, Brown Open Curriculum, Cornell A&S intellectual passion, MIT field of study, CMU passion, Rice academic areas, Penn school essay, Berkeley academic PIQ'],
-  ['A community you belong to or built', 'Yale community essay, Stanford contribution, Duke community, Penn community, Rice residential college, Berkeley leadership and community PIQs'],
+  ['An idea or subject that excites you', 'Yale topic essay, Stanford intellectual vitality, Brown Open Curriculum, MIT field of study, CMU passion, Rice academic areas, Penn school essay, Berkeley academic PIQ'],
+  ['A community you belong to or built', 'Yale community essay, Stanford contribution, Cornell contribution, Duke community, Penn community, Rice residential college, Berkeley leadership and community PIQs'],
   ['Background and growing up', 'Brown growing up, Harvard life experiences, Princeton Your Voice 1, Rice change agents, Dartmouth environment, Yale option 3, Berkeley stand-out PIQ'],
   ['A challenge or disagreement', 'MIT unexpected challenge, Harvard disagreement, Berkeley challenge PIQ'],
-  ['Joy and small moments', 'Brown joy, Princeton More About You, Stanford short answers, MIT fun, Yale short answers, Penn thank-you note'],
-  ['Why this school (always written fresh)', 'Dartmouth, Duke, Rice, UChicago, Penn'],
+  ['Joy and small moments', 'Brown joy, Cornell joy, Princeton More About You, Stanford short answers, MIT fun, Yale short answers, Penn thank-you note'],
+  ['Why this school (always written fresh)', 'Dartmouth, Duke, Cornell Engineering, Rice, UChicago, Penn'],
 ]
 
 
