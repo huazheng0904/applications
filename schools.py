@@ -352,7 +352,7 @@ US = [
   us('princeton', 'Princeton', 'Princeton University', 'Jan 1', '2027-01-01', 'Test-optional this cycle; send scores', '250 + 400–500 + 250 words, 3 × 50, graded paper',
      'B.S.E.: Civil & Environmental Engineering, then Computer Science',
      'Princeton is test-optional for Fall 2027 entry (required from the next cycle). It is the only school on the list that asks for a graded written paper.',
-     'The B.S.E. (engineering) degree, updated Dec 26. First choice is Civil & Environmental Engineering with a Statistics & Machine Learning minor; second choice is Computer Science (B.S.E.) with an Applied & Computational Mathematics minor. B.S.E. applicants answer the engineering essay in place of the academic-interests essay.',
+     'The B.S.E. (engineering) degree, updated Dec 26. First choice is Civil & Environmental Engineering with an Environmental Studies minor; second choice is Computer Science (B.S.E.) with an Applied & Computational Mathematics minor. B.S.E. applicants answer the engineering essay in place of the academic-interests essay.',
      [['B.S.E. applicants: why engineering, including any engineering experience', '250 words'],
       ['Your Voice 1: how your lived experiences will shape respectful conversations, and what you will teach classmates', '400–500 words'],
       ["Your Voice 2: how your story connects to Princeton's commitment to service", '250 words'],
