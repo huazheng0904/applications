@@ -72,4 +72,4 @@ See `euclid.html`. Euclid is Tuesday, April 6, 2027; a school must register the 
 
 ## U.S. schools
 
-Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision: UC Berkeley (Nov 30), then Harvard, Princeton, Dartmouth, Vanderbilt, Yale, Cornell, MIT, Duke, CMU, Rice, UChicago, Brown, Penn, Stanford and Georgia Tech (Jan 1–6).
+Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision: UC Berkeley (Nov 30), then Harvard, Princeton, Dartmouth, Vanderbilt, Yale, Cornell, Johns Hopkins, MIT, Duke, CMU, Rice, UChicago, Brown, Penn, Stanford and Georgia Tech (Jan 1–6).
