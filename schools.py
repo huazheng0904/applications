@@ -339,9 +339,9 @@ US = [
      extra_check=['Create the UC application account (separate from the Common App)', 'Select majors at all three campuses (done Nov 14)', 'Rank the top four UC San Diego undergraduate colleges (separate section; does not affect admission)', 'Enter self-reported grades from the transcript, including senior-year courses', 'Self-report AP scores and planned May exams', 'Enter up to 20 activities and awards'], early=True,
      portal=('Open the UC application portal (apply.universityofcalifornia.edu)', 'https://apply.universityofcalifornia.edu/my-application/login')),
   us('harvard', 'Harvard', 'Harvard University', 'Jan 1', '2027-01-01', 'SAT/ACT required', '5 × 150 words',
-     'Harvard College; fields of study: Environmental Science & Engineering, Environmental Science & Public Policy, Applied Mathematics',
+     'Harvard College; fields of study: Environmental Science & Engineering, Environmental Science & Public Policy, Statistics',
      'Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required.',
-     'Harvard asks for up to three fields of study in order of interest, which are not binding. Listed on the Common App (updated Dec 22): Environmental Science & Engineering, Environmental Science & Public Policy, then Applied Mathematics. Applied Mathematics pairs math with an application area such as environmental science.',
+     'Harvard asks for up to three fields of study in order of interest, which are not binding. Listed on the Common App (updated Dec 26): Environmental Science & Engineering, Environmental Science & Public Policy, then Statistics. Statistics fits the weekly sampling data from Water Watch.',
      [['How your life experiences would let you contribute to Harvard', '150 words'],
       ['A time you strongly disagreed with someone, and what you learned', '150 words'],
       ['Activities, work, travel or family responsibilities that shaped you', '150 words'],
@@ -721,15 +721,15 @@ for _s in US:
         _s['status'] = 'In progress'
         _s['summary'] = ('Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required. '
                          'The Harvard pages of the Common App are filled in and two teachers are assigned; still to do: replace the short answers with the final versions, review and submit.')
-        _s['facts'].insert(0, ('Status', 'In progress (Dec 25)'))
-        _s['sections'].insert(0, {'h': 'Current status (Dec 25, 2026)',
+        _s['facts'].insert(0, ('Status', 'In progress (Dec 26)'))
+        _s['sections'].insert(0, {'h': 'Current status (Dec 26, 2026)',
             'table': {'head': ['Common App page', 'Status', 'Who'], 'rows': [
                 ['Family', 'Filled in to match the main Common App Family section', 'Done'],
                 ['Other Information', 'Residence history and the standard questions answered', 'Done'],
                 ['U.S. Military Veterans', 'Answered', 'Done'],
                 ['Activities', 'Heavyweight crew at the club, intramural or recreational level', 'Done'],
                 ['Contacts', 'Answered', 'Done'],
-                ['Short Answers', 'Earlier versions of all five were entered; the drafts were revised Dec 25, so paste in the final versions', 'Haolin'],
+                ['Short Answers', 'Earlier versions of all five were entered; the drafts were revised Dec 26, so paste in the final versions', 'Haolin'],
                 ['Recommenders and FERPA', 'FERPA release and counselor set; two teachers assigned Dec 18 (English and Computer Science)', 'Done'],
                 ['Review and submit', 'Read every page, then submit and pay the fee', 'Haolin']],
               'key': [5, 7]}})
