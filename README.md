@@ -16,12 +16,16 @@ python3 build.py
 
 | Date | Milestone |
 | --- | --- |
-| Nov 7 | OUAC application submitted |
-| Dec 1 | Engineering Supplemental Application (ESA) and all documents (early consideration) |
-| Jan 15 | Final Engineering deadline |
-| Feb 1 | Arts & Science documents due |
-| Mar 31 | Residence application |
-| Apr 30 | Engineering decision guaranteed by |
+| Done | OUAC (Nov 7), UC (Nov 28), U of T Engineering (Nov 30), McGill (Dec 8); Columbia ED deferred (Dec 15) |
+| Jan 1–2 | Harvard, Princeton, Dartmouth, Vanderbilt; Yale, Cornell, Johns Hopkins |
+| Jan 4–6 | MIT, Duke, CMU, Rice, UChicago; Brown, Penn, Stanford; Georgia Tech |
+| Jan 15 | Columbia letter of continued interest; final Engineering deadline (U of T, Waterloo) |
+| Feb 1 | Waterloo AIF, Math form and video interview; U of T Arts & Science documents |
+| Mar 1 | McGill documents and grades |
+| Mar 31 | U of T residence application |
+| Apr 30 | U of T Engineering decision expected by |
+| May 1 | U.S. reply deadline |
+| Jun 1 | Accept an Ontario offer on OUAC |
 
 ## Programs
 

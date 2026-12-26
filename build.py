@@ -198,7 +198,7 @@ def index_page():
         out += f'<aside class="tools"><div><h2>{e(t["name"])}</h2><p>{e(t["tagline"])}</p></div><a href="{t["slug"]}.html">{e(t.get("cta", "Prep plan"))}</a></aside>\n'
     out += '</main>\n<footer class="site"><p>Dates checked Nov 1, 2026 against each university\'s admissions pages. Confirm in each applicant portal before submitting.</p></footer>\n</div>\n'
     import json
-    out += '<script>\nvar EVENTS = ' + json.dumps(TIMELINE) + ';\nvar NEXT = ' + json.dumps(NEXT_UP) + ';\n' + RIVER_JS + '</script>\n</body>\n</html>\n'
+    out += '<script>\nvar EVENTS = ' + json.dumps(TIMELINE) + ';\nvar NEXT = ' + json.dumps(sorted(NEXT_UP, key=lambda n: n['d'])) + ';\n' + RIVER_JS + '</script>\n</body>\n</html>\n'
     return out
 
 
@@ -218,7 +218,7 @@ RIVER_JS = """(function () {
   EVENTS.forEach(function (ev) {
     var el = document.createElement('div');
     el.className = 'pin ' + ev.c;
-    el.style.setProperty('--d', (ev.lvl === 3 ? 172 : ev.lvl === 1 ? 118 : 62) + 'px');
+    el.style.setProperty('--d', (8 + 54 * ev.lvl) + 'px');
     el.style.left = pct(t(ev.d)) + '%';
     el.innerHTML = '<span class="dot"></span><div class="lbl"><b></b><span></span></div>';
     el.querySelector('b').textContent = fmt(ev.d) + ', ' + ev.t;
@@ -232,7 +232,7 @@ RIVER_JS = """(function () {
   }
   var list = document.getElementById('next'), shown = 0;
   NEXT.forEach(function (n) {
-    var due = t(n.d); if (due < now - 864e5 || shown >= 5) return; shown++;
+    var due = t(n.d); if (due < now - 864e5 || shown >= 8) return; shown++;
     var days = Math.ceil((due - now) / 864e5);
     var li = document.createElement('li');
     var when = document.createElement('div'); when.className = 'when'; when.textContent = fmt(n.d);
