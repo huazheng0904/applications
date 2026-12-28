@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwestern University plan</title>
+<meta name="description" content="Regular Decision is due Jan 4; decisions come in March. Northwestern is test-optional, and SAT scores are being sent. One supplemental essay is required; two optional ones are drafted.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">Fall 2027 applications</a><nav class="topnav" aria-label="Site"><a href="index.html">Overview</a><a href="index.html#canada">Canada</a><a href="us.html" aria-current="page">U.S. schools</a><a href="euclid.html">Euclid prep</a><a href="transcript.html">Transcript</a></nav></header>
+<main class="us-page">
+<p class="crumbs"><a href="index.html">Overview</a> / <a href="us.html">U.S. schools</a> / Northwestern</p>
+<div class="school-hero"><span class="country">United States</span><h1>Northwestern University</h1><p class="summary">Regular Decision is due Jan 4; decisions come in March. Northwestern is test-optional, and SAT scores are being sent. One supplemental essay is required; two optional ones are drafted.</p></div>
+<dl class="facts"><div><dt>Regular Decision deadline</dt><dd class="big">Jan 4</dd></div><div><dt>Testing</dt><dd>Test-optional; send scores</dd></div><div><dt>Application</dt><dd>Common App</dd></div><div><dt>Applying to</dt><dd>Weinberg College of Arts &amp; Sciences: Environmental Sciences</dd></div></dl>
+<section class="block"><h2>What to apply to</h2>
+<p>Weinberg College of Arts and Sciences, with Environmental Sciences as the major. Added Dec 27.</p>
+</section>
+<section class="block"><h2>Supplemental essays</h2>
+<div class="tablewrap"><table class="essays">
+<thead><tr><th>Prompt</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>How your background has shaped the way you will engage in the Northwestern community</td><td>300 words</td></tr>
+<tr><td>Optional: dream up an undergraduate class, research project or creative effort, and your ideal collaborators</td><td>Under 200 words</td></tr>
+<tr><td>Optional: how your background would contribute to the diversity of perspectives on campus</td><td>Under 200 words</td></tr>
+</tbody></table></div>
+</section>
+<section class="block"><h2>Also required or recommended</h2>
+<ul class="plain"><li>Application fee: $75</li></ul>
+</section>
+<section class="block"><h2>Checklist</h2>
+<ul class="todo"><li><input type="checkbox" id="northwestern-3-0"><label for="northwestern-3-0">Assign the counselor and teachers in the Common App</label></li><li><input type="checkbox" id="northwestern-3-1"><label for="northwestern-3-1">Choose the program or school within the university</label></li><li><input type="checkbox" id="northwestern-3-2"><label for="northwestern-3-2">Draft every supplement, then cut to the word limits</label></li><li><input type="checkbox" id="northwestern-3-3"><label for="northwestern-3-3">Send SAT/ACT scores if the school takes them</label></li><li><input type="checkbox" id="northwestern-3-4"><label for="northwestern-3-4">Confirm teacher and counselor letters are attached</label></li><li><input type="checkbox" id="northwestern-3-5"><label for="northwestern-3-5">Submit before the deadline and pay the fee</label></li><li><input type="checkbox" id="northwestern-3-6"><label for="northwestern-3-6">Check the applicant portal shows every item received</label></li><li><input type="checkbox" id="northwestern-3-7"><label for="northwestern-3-7">Mid-year report sent once first-semester grades post</label></li></ul>
+<p class="note">Ticks are saved in this browser only.</p>
+</section>
+<section class="sources"><p>Sources, checked Nov 1, 2026. Confirm in each applicant portal before submitting.</p><ul><li><a href="https://admissions.northwestern.edu/apply/">Northwestern dates and requirements (checked Dec 28)</a></li><li><a href="https://admissions.northwestern.edu/apply/application-deadlines.html">Northwestern deadlines and testing (checked Dec 28)</a></li></ul></section>
+<nav class="more" aria-label="All schools"><div><h2>Canada</h2><ul class="ca"><li><a href="uoft.html">U of T</a></li><li><a href="waterloo.html">Waterloo</a></li><li><a href="mcgill.html">McGill</a></li></ul></div><div><h2>United States</h2><ul class="us"><li><a href="columbia.html">Columbia</a></li><li><a href="northeastern.html">Northeastern</a></li><li><a href="berkeley.html">UC</a></li><li><a href="harvard.html">Harvard</a></li><li><a href="princeton.html">Princeton</a></li><li><a href="dartmouth.html">Dartmouth</a></li><li><a href="vanderbilt.html">Vanderbilt</a></li><li><a href="yale.html">Yale</a></li><li><a href="cornell.html">Cornell</a></li><li><a href="jhu.html">Johns Hopkins</a></li><li><a href="mit.html">MIT</a></li><li><a href="duke.html">Duke</a></li><li><a href="cmu.html">CMU</a></li><li><a href="rice.html">Rice</a></li><li><a href="uchicago.html">UChicago</a></li><li><a href="northwestern.html" aria-current="page">Northwestern</a></li><li><a href="brown.html">Brown</a></li><li><a href="penn.html">Penn</a></li><li><a href="stanford.html">Stanford</a></li><li><a href="gatech.html">Georgia Tech</a></li></ul></div></nav>
+<div class="pager"><a href="uchicago.html">Previous: UChicago</a><a href="brown.html">Next: Brown</a></div>
+</main>
+<footer class="site"><p>Built from build.py. Dates checked Nov 1, 2026.</p></footer>
+</div>
+<script>
+(function () {
+  var KEY = 'check-' + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (x) {}
+  document.querySelectorAll('ul.todo input').forEach(function (box) {
+    box.checked = !!saved[box.id];
+    box.parentElement.classList.toggle('done', box.checked);
+    box.addEventListener('change', function () {
+      saved[box.id] = box.checked;
+      box.parentElement.classList.toggle('done', box.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
