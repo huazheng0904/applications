@@ -18,7 +18,7 @@ python3 build.py
 | --- | --- |
 | Done | OUAC (Nov 7), UC (Nov 28), U of T Engineering (Nov 30), McGill (Dec 8); Columbia ED deferred (Dec 15) |
 | Jan 1–2 | Harvard, Princeton, Dartmouth, Vanderbilt; Yale, Cornell, Johns Hopkins |
-| Jan 4–6 | MIT, Duke, CMU, Rice, UChicago, Northwestern; Brown, Penn, Stanford; Georgia Tech |
+| Jan 4–6 | MIT, Duke, CMU, Rice, UChicago, Northwestern, Caltech; Brown, Penn, Stanford; Georgia Tech |
 | Jan 15 | Columbia letter of continued interest; final Engineering deadline (U of T, Waterloo) |
 | Feb 1 | Waterloo AIF, Math form and video interview; U of T Arts & Science documents |
 | Mar 1 | McGill documents and grades |
@@ -76,4 +76,4 @@ See `euclid.html`. Euclid is Tuesday, April 6, 2027; a school must register the 
 
 ## U.S. schools
 
-Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision: UC Berkeley (Nov 30), then Harvard, Princeton, Dartmouth, Vanderbilt, Yale, Cornell, Johns Hopkins, MIT, Duke, CMU, Rice, UChicago, Northwestern, Brown, Penn, Stanford and Georgia Tech (Jan 1–6).
+Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision: UC Berkeley (Nov 30), then Harvard, Princeton, Dartmouth, Vanderbilt, Yale, Cornell, Johns Hopkins, MIT, Duke, CMU, Rice, UChicago, Northwestern, Caltech, Brown, Penn, Stanford and Georgia Tech (Jan 1–6).
