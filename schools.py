@@ -376,7 +376,7 @@ US = [
      extra_check=['Ask a classmate for the peer recommendation']),
   us('vanderbilt', 'Vanderbilt', 'Vanderbilt University', 'Jan 1', '2027-01-01', 'Test-optional', '1 short answer, about 250 words',
      'College of Arts & Science: Earth & Environmental Sciences',
-     'Regular Decision is due Jan 1; decisions come in late March. Vanderbilt is test-optional for Fall 2027 and asks for one short answer besides the Common App personal essay.',
+     'Submitted Dec 30, 2026 (Regular Decision, deadline Jan 1); decisions come in late March. Vanderbilt is test-optional for Fall 2027 and asks for one short answer besides the Common App personal essay.',
      'First-choice school: College of Arts and Science. Major of interest: Earth and Environmental Sciences, updated Dec 27 (previously School of Engineering, Environmental Engineering). Enrolling students stay in their first-choice school for the first year.',
      [['Dare to grow: how your identity, culture or background shaped your growth, and what you would contribute at Vanderbilt', 'About 250 words']],
      ['One counselor letter and two academic teacher letters', 'Official high school transcript', 'SAT/ACT scores are optional (SAT code 1871)', 'Application fee: $50'],
@@ -386,7 +386,7 @@ US = [
       ('Essay and short answer prompts', 'https://admissions.vanderbilt.edu/apply/personal-essay-and-short-answer-prompts'),
       ('Testing policy', 'https://admissions.vanderbilt.edu/apply/testing-policies/'),
       ('School of choice for first year', 'https://www.questbridge.org/college-partners/vanderbilt-university/application_requirements')],
-     extra_check=['Add Vanderbilt to the Common App and select Regular Decision, Fall 2027', 'Assign the counselor and two teachers in the Common App']),
+     extra_check=['Add Vanderbilt to the Common App and select Regular Decision, Fall 2027', 'Assign the counselor and two teachers in the Common App'], early=True),
   us('yale', 'Yale', 'Yale University', 'Jan 2', '2027-01-02', 'SAT/ACT required', '200 words + 3 × 200 characters + 400 words',
      'Yale College: Environmental Studies, Statistics & Data Science, Physics & Geoscience',
      'Yale College lists up to three intended academic areas. SAT or ACT required.',
@@ -670,7 +670,7 @@ TIMELINE = [
   {'d': '2027-06-01', 'c': 'ca', 't': 'OUAC', 's': 'accept an Ontario offer', 'lvl': 1},
   {'d': '2026-11-28', 'c': 'us', 't': 'UC', 's': 'submitted', 'lvl': 5},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia', 's': 'ED deferred', 'lvl': 4},
-  {'d': '2027-01-01', 'c': 'us', 't': '7 schools', 's': 'due Jan 1–2', 'lvl': 3},
+  {'d': '2027-01-01', 'c': 'us', 't': '6 schools', 's': 'due Jan 1–2', 'lvl': 3},
   {'d': '2027-01-04', 'c': 'us', 't': '11 schools', 's': 'due Jan 4–6', 'lvl': 2},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia', 's': 'update letter due', 'lvl': 1},
   {'d': '2027-02-15', 'c': 'us', 't': 'Northeastern', 's': 'EA decision by', 'lvl': 1},
@@ -684,7 +684,6 @@ NEXT_UP = [
   {'d': '2026-12-31', 'c': 'us', 't': 'Harvard (due Jan 1): paste in the final short answers, review and submit', 'href': 'harvard.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Princeton (due Jan 1): upload the graded paper, order the SAT report (code 2672), submit', 'href': 'princeton.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Dartmouth (due Jan 1): submit; peer recommendation encouraged', 'href': 'dartmouth.html'},
-  {'d': '2026-12-31', 'c': 'us', 't': 'Vanderbilt (due Jan 1): submit', 'href': 'vanderbilt.html'},
   {'d': '2027-01-02', 'c': 'us', 't': 'Submit Yale, Cornell and Johns Hopkins', 'href': 'us.html'},
   {'d': '2027-01-04', 'c': 'us', 't': 'Submit MIT (own portal), Duke, CMU, Rice, UChicago, Northwestern and Caltech', 'href': 'us.html'},
   {'d': '2027-01-05', 'c': 'us', 't': 'Submit Brown, Penn and Stanford', 'href': 'us.html'},
@@ -743,6 +742,17 @@ for _s in US:
                           ('UC San Diego admissions FAQ (college ranking)', 'https://admissions.ucsd.edu/faq/'),
                           ('UC San Diego fall 2026 admit rates by residency (UCOP preliminary)', 'https://collegewise.com/blog/uc-san-diego-acceptance-rates'),
                           ('UC San Diego fall 2026 student profile', 'https://admissions.ucsd.edu/freshmen')]
+
+
+# Vanderbilt: submitted Dec 30
+for _s in US:
+    if _s['slug'] == 'vanderbilt':
+        _s['status'] = 'Submitted'
+        _s['facts'].insert(0, ('Status', 'Submitted Dec 30'))
+        _s['sections'].insert(0, {'h': 'After submitting', 'list': [
+            'Submitted Dec 30, 2026 through the Common App, Regular Decision. Keep the confirmation email.',
+            'Watch for the MyAppVU portal login by email; missing items, requests and the decision show up there. Check spam folders too.']})
+        _s['sections'][-1]['check'] = GENERIC_US_CHECK[2:4] + GENERIC_US_CHECK[5:]
 
 
 # Harvard: Common App progress (Dec 18)
