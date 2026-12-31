@@ -339,9 +339,9 @@ US = [
      extra_check=['Create the UC application account (separate from the Common App)', 'Select majors at all three campuses (done Nov 14)', 'Rank the top four UC San Diego undergraduate colleges (separate section; does not affect admission)', 'Enter self-reported grades from the transcript, including senior-year courses', 'Self-report AP scores and planned May exams', 'Enter up to 20 activities and awards'], early=True,
      portal=('Open the UC application portal (apply.universityofcalifornia.edu)', 'https://apply.universityofcalifornia.edu/my-application/login')),
   us('harvard', 'Harvard', 'Harvard University', 'Jan 1', '2027-01-01', 'SAT/ACT required', '5 × 150 words',
-     'Harvard College; fields of study: Environmental Science & Public Policy, Environmental Science & Engineering, Statistics',
+     'Harvard College; fields of study: Environmental Science & Public Policy, Statistics, Environmental Science & Engineering',
      'Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required.',
-     'Harvard asks for up to three fields of study in order of interest, which are not binding. Listed on the Common App (updated Dec 27), in order: Environmental Science & Public Policy, Environmental Science & Engineering, Statistics. Statistics fits the weekly sampling data from Water Watch.',
+     'Harvard asks for up to three fields of study in order of interest, which are not binding. Listed on the Common App (updated Dec 29), in order: Environmental Science & Public Policy, Statistics, Environmental Science & Engineering. Statistics fits the weekly sampling data from Water Watch.',
      [['How your life experiences would let you contribute to Harvard', '150 words'],
       ['A time you strongly disagreed with someone, and what you learned', '150 words'],
       ['Activities, work, travel or family responsibilities that shaped you', '150 words'],
@@ -670,7 +670,7 @@ TIMELINE = [
   {'d': '2027-06-01', 'c': 'ca', 't': 'OUAC', 's': 'accept an Ontario offer', 'lvl': 1},
   {'d': '2026-11-28', 'c': 'us', 't': 'UC', 's': 'submitted', 'lvl': 5},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia', 's': 'ED deferred', 'lvl': 4},
-  {'d': '2027-01-01', 'c': 'us', 't': '6 schools', 's': 'due Jan 1–2', 'lvl': 3},
+  {'d': '2027-01-01', 'c': 'us', 't': '5 schools', 's': 'due Jan 1–2', 'lvl': 3},
   {'d': '2027-01-04', 'c': 'us', 't': '11 schools', 's': 'due Jan 4–6', 'lvl': 2},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia', 's': 'update letter due', 'lvl': 1},
   {'d': '2027-02-15', 'c': 'us', 't': 'Northeastern', 's': 'EA decision by', 'lvl': 1},
@@ -681,7 +681,6 @@ TIMELINE = [
 # Open items only; the page sorts them by date and hides past ones. Delete an item once it is done.
 NEXT_UP = [
   {'d': '2026-12-30', 'c': 'us', 't': 'Caltech: send SAT scores (must be in before Dec 31) and ask for the STEM teacher letter', 'href': 'caltech.html'},
-  {'d': '2026-12-31', 'c': 'us', 't': 'Harvard (due Jan 1): paste in the final short answers, review and submit', 'href': 'harvard.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Princeton (due Jan 1): upload the graded paper, order the SAT report (code 2672), submit', 'href': 'princeton.html'},
   {'d': '2026-12-31', 'c': 'us', 't': 'Dartmouth (due Jan 1): submit; peer recommendation encouraged', 'href': 'dartmouth.html'},
   {'d': '2027-01-02', 'c': 'us', 't': 'Submit Yale, Cornell and Johns Hopkins', 'href': 'us.html'},
@@ -755,24 +754,17 @@ for _s in US:
         _s['sections'][-1]['check'] = GENERIC_US_CHECK[2:4] + GENERIC_US_CHECK[5:]
 
 
-# Harvard: Common App progress (Dec 18)
+# Harvard: submitted Dec 31
 for _s in US:
     if _s['slug'] == 'harvard':
-        _s['status'] = 'In progress'
-        _s['summary'] = ('Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required. '
-                         'The Harvard pages of the Common App are filled in and two teachers are assigned; still to do: replace the short answers with the final versions, review and submit.')
-        _s['facts'].insert(0, ('Status', 'In progress (Dec 28)'))
-        _s['sections'].insert(0, {'h': 'Current status (Dec 28, 2026)',
-            'table': {'head': ['Common App page', 'Status', 'Who'], 'rows': [
-                ['Family', 'Filled in to match the main Common App Family section', 'Done'],
-                ['Other Information', 'Residence history and the standard questions answered', 'Done'],
-                ['U.S. Military Veterans', 'Answered', 'Done'],
-                ['Activities', 'Heavyweight crew at the club, intramural or recreational level', 'Done'],
-                ['Contacts', 'Answered', 'Done'],
-                ['Short Answers', 'Earlier versions of all five were entered; the drafts have since been revised in the essays doc, so paste in the final versions', 'Haolin'],
-                ['Recommenders and FERPA', 'FERPA release and counselor set; two teachers assigned Dec 18 (English and Computer Science)', 'Done'],
-                ['Review and submit', 'Read every page, then submit and pay the fee', 'Haolin']],
-              'key': [5, 7]}})
+        _s['status'] = 'Submitted'
+        _s['summary'] = ('Submitted Dec 31, 2026 (Regular Decision, deadline Jan 1); decisions come in late March. '
+                         'Harvard College admits to the college, not a major. Five short essays of 150 words each; SAT or ACT required.')
+        _s['facts'].insert(0, ('Status', 'Submitted Dec 31'))
+        _s['sections'].insert(0, {'h': 'After submitting', 'list': [
+            'Submitted Dec 31, 2026 through the Common App, Regular Decision. Keep the confirmation email.',
+            'Watch for the Harvard applicant portal login by email; missing items, requests and the decision show up there. Check spam folders too.']})
+        _s['sections'][-1]['check'] = GENERIC_US_CHECK[2:4] + GENERIC_US_CHECK[5:]
 
 
 # Georgia Tech has no supplement, so drop the generic supplement and major-choice items
