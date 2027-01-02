@@ -16,10 +16,10 @@ python3 build.py
 
 | Date | Milestone |
 | --- | --- |
-| Done | OUAC (Nov 7), UC (Nov 28), U of T Engineering (Nov 30), McGill (Dec 8), Vanderbilt (Dec 30), Harvard (Dec 31); Columbia ED deferred (Dec 15) |
-| Jan 1–2 | Princeton, Dartmouth; Yale, Cornell, Johns Hopkins |
-| Jan 4–6 | MIT, Duke, CMU, Rice, UChicago, Northwestern, Caltech; Brown, Penn, Stanford; Georgia Tech |
+| Done | OUAC (Nov 7), UC (Nov 28), U of T Engineering (Nov 30), McGill (Dec 8), Vanderbilt (Dec 30), Harvard (Dec 31), all other U.S. Regular Decision schools (by Jan 2); Columbia ED deferred (Dec 15) |
+| Jan 10 | Caltech remaining materials; UChicago video profile (optional) |
 | Jan 15 | Columbia letter of continued interest; final Engineering deadline (U of T, Waterloo) |
+| Jan 19–22 | Cornell recommendations and mid-year grades; Georgia Tech documents and scores |
 | Feb 1 | Waterloo AIF, Math form and video interview; U of T Arts & Science documents |
 | Mar 1 | McGill documents and grades |
 | Mar 31 | U of T residence application |
@@ -65,10 +65,7 @@ Quebec-resident tuition (about $3,100 CAD/year) applies to applicants born in Qu
 
 ## Waterloo
 
-See `waterloo.html`. Same OUAC application as U of T; AIF and documents due Feb 15. No engineering program, so no Jan 15 deadline or video interview.
-
-1. Mathematics (co-op): Applied Math, Mathematical Physics, Statistics, Data Science
-2. Computer Science (co-op), reach (replaced Computer Engineering, Nov 6)
+See `waterloo.html`. Same OUAC application as U of T, submitted: Computer Engineering (co-op) and Mathematics. AIF, Math form, Engineering video interview and alternate choice are due Feb 1.
 
 ## Euclid contest prep
 
@@ -76,4 +73,4 @@ See `euclid.html`. Euclid is Tuesday, April 6, 2027; a school must register the 
 
 ## U.S. schools
 
-Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision: UC (submitted Nov 28), Vanderbilt (submitted Dec 30) and Harvard (submitted Dec 31), then Princeton, Dartmouth, Yale, Cornell, Johns Hopkins, MIT, Duke, CMU, Rice, UChicago, Northwestern, Caltech, Brown, Penn, Stanford and Georgia Tech (Jan 1–6).
+Submitted early: Columbia (ED, deferred Dec 15; letter of continued interest due Jan 15) and Northeastern (EA, decision by Feb 15). See `us.html` and each school's page. Regular Decision, all submitted as of Jan 2, 2027: UC (Nov 28), Vanderbilt (Dec 30), Harvard (Dec 31), Princeton, Dartmouth, Yale, Cornell, Johns Hopkins, MIT, Duke, CMU, Rice, UChicago, Northwestern, Caltech, Brown, Penn, Stanford and Georgia Tech.

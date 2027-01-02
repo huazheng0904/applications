@@ -2,6 +2,7 @@
 
 Public site: keep personal details (names, scores, essay angles) out of this file.
 """
+import re
 
 UC_CHECK = [
     'Draft all 4 PIQs, then cut each to 350 words',
@@ -151,7 +152,8 @@ CANADA = [
     'route': 'OUAC + Admission Information Form',
     'summary': 'On OUAC now: Computer Engineering (co-op) and Mathematics. Plan to add Computer Science as the third Waterloo choice after Dec 1. Engineering applications are due Jan 15; the AIF, Engineering video interview and documents are due Feb 1. Offers go out on a rolling basis from December to mid-May.',
     'facts': [('Engineering deadline', 'Jan 15'), ('Math / CS deadline', 'Feb 1'), ('AIF, video + documents', 'Feb 1'), ('Offers by', 'mid-May')],
-    'row': [('Apply by', 'On OUAC (same form as U of T); Engineering Jan 15, Math/CS Feb 1; AIF and documents Feb 1'),
+    'row': [('Status', 'OUAC application submitted; AIF, Math form, video interview and alternate choice due Feb 1'),
+            ('Apply by', 'On OUAC (same form as U of T); Engineering Jan 15, Math/CS Feb 1; AIF and documents Feb 1'),
             ('Programs', 'Computer Engineering and Mathematics on OUAC; Computer Science to be added'),
             ('Co-op', '4–6 rotating four-month terms, up to two years of paid work')],
     'sections': [
@@ -358,12 +360,11 @@ US = [
       ["Your Voice 2: how your story connects to Princeton's commitment to service", '250 words'],
       ['More About You: a new skill to learn; what brings you joy; a song for your life right now', '50 words each'],
       ['Graded written paper: an analytical paper from English, history or social studies in the last three years, with the prompt, grade and any available comments', '1+ pages']],
-     ['Reminder for Haolin: order the College Board SAT score report (1550) to Princeton, code 2672, before Jan 1. Scores are optional for Fall 2027 entry, but we are sending them (chosen on the Common App Academics page Dec 10)', 'Graded paper, chosen Dec 24: the AP English Language synthesis essay on the Electoral College (April 2026). Backup: the synthesis essay on space exploration. Due Jan 1 with the application.',
-      'Graded paper, still needed: a record of the grade, the assignment prompt and any rubric. It was graded online with no written comments, so the grade is not on the paper itself. If the record is not ready by Jan 1, upload the paper on time with a short cover note explaining this, then send confirmation through the applicant portal when school reopens.',
-      'Graded paper rules: at least one page, from an English, history or social studies class in the last three years, with the prompt, grade and any available comments. Do not edit the paper; submit it as it was graded.',
+     ['SAT scores are optional for Fall 2027 entry, but we are sending them (College Board code 2672)',
+      'Graded paper, chosen Dec 24: the AP English Language synthesis essay on the Electoral College (April 2026). It was graded online with no written comments, so the grade is not on the paper itself. If the grade record was not included, send it through the applicant portal once school reopens on Jan 5.',
      'Alumni interview: optional, by invitation'],
      [('Princeton prompts', 'https://gradpilot.com/news/princeton-supplemental-essays-2026-2027'), ('Princeton requirements', 'https://www.ivystrides.com/blog/princeton-admission-requirements/'), ('Princeton testing policy', 'https://admission.princeton.edu/apply/standardized-testing'), ('Princeton graded paper rules', 'https://admission.princeton.edu/apply/graded-written-paper'), ('Princeton dates and deadlines', 'https://admission.princeton.edu/apply/application-dates-deadlines')],
-     extra_check=['Choose the graded paper (done Dec 24: Electoral College essay)', 'Ask the teacher for the grade record, prompt and rubric', 'Search school email and PowerSchool for the assignment grade', 'Ask Princeton whether a self-reported grade is acceptable until school reopens', 'Upload the graded paper as one PDF (cover note and unchanged essay) by Dec 31', 'After school reopens: send the grade confirmation through the applicant portal'], essay_note='Princeton says not to trim an essay written for another school.'),
+     extra_check=['After school reopens Jan 5: send the graded-paper grade confirmation through the applicant portal'], essay_note='Princeton says not to trim an essay written for another school.'),
   us('dartmouth', 'Dartmouth', 'Dartmouth College', 'Jan 1', '2027-01-01', 'SAT/ACT required', '100 + 2 × 250 words; peer rec encouraged',
      'Dartmouth College: Environmental Studies, Mathematical Data Science, Quantitative Social Science',
      'Dartmouth requires the SAT or ACT and strongly encourages a peer recommendation from a friend or classmate, which few schools ask for.',
@@ -400,9 +401,9 @@ US = [
      [('Yale deadlines', 'https://admissions.yale.edu/application-deadlines'), ('Yale prompts', 'https://www.collegeessayguy.com/blog/yale-supplemental-essay')],
      essay_note='Each answer should add something new, not repeat the Common App personal statement.'),
   us('cornell', 'Cornell', 'Cornell University', 'Jan 2', '2027-01-02', 'SAT/ACT required', 'Arts & Sciences: 1 essay, 650 words',
-     'College of Arts & Sciences: Earth & Climate Sciences, then Environment & Sustainability',
+     'College of Arts & Sciences: Environment & Sustainability, then Earth & Climate Sciences',
      'At Cornell you apply to one undergraduate college, and the essays depend on which. The application is due Jan 2; recommendations and mid-year grades by Jan 19.',
-     'College of Arts and Sciences, updated Dec 27 (previously Duffield Engineering, Environmental Engineering). Anticipated major: Earth and Climate Sciences. Second choice: Environment and Sustainability. The Milstein Program in Technology and Humanity is selected on the Common App and has no separate essay. Cornell admits by college, so only one can be chosen.',
+     'College of Arts and Sciences, updated Dec 29 (previously Duffield Engineering, Environmental Engineering). Anticipated major: Environment and Sustainability. Second choice: Earth and Climate Sciences. The Milstein Program in Technology and Humanity is selected on the Common App and has no separate essay. Cornell admits by college, so only one can be chosen.',
      [['An intellectual passion, question or idea that has captured your attention, and how the Arts & Sciences curriculum would help you explore it', '650 words']],
      ['Two teacher recommendations, counselor recommendation and mid-year grades by Jan 19'],
      [('Cornell Fall 2027 essay questions', 'https://faq.enrollment.cornell.edu/kb/article/479-what-are-the-essay-questions-for-the-fall-2027-application/')],
@@ -539,9 +540,9 @@ US = [
      [('Stanford deadlines and requirements (checked Dec 25)', 'https://admission.stanford.edu/apply/first-year/'), ('Stanford essays and word limits (checked Dec 25)', 'https://admission.stanford.edu/apply/first-year/apply.html'), ('Stanford prompts', 'https://www.collegetransitions.com/blog/stanford-supplemental-essay-prompts/'), ('Stanford deadline and testing', 'https://waf.collegedata.com/college-search/stanford-university/admission')],
      extra_check=['Choose academic interests (done)', 'Draft all eight answers (done; in the essays doc)', 'Finish the eight answers in his own words']),
   us('gatech', 'Georgia Tech', 'Georgia Institute of Technology', 'Jan 6', '2027-01-06', 'SAT/ACT required; best sections combined', 'None: Common App essay only',
-     'Major not chosen yet',
+     'College of Sciences: Environmental Science, then Mathematics & Computing',
      'Regular Decision is due Jan 6; documents and self-reported test scores by Jan 22; decisions in mid-March. Georgia Tech dropped its own short-answer question this cycle, so the Common App personal essay is the only essay.',
-     'Decide: the Common App asks for an intended major and allows a second major of interest. Georgia Tech does not admit to a specific major, but it reads the application for interest in and preparation for the one listed. Options that match the other applications: Mathematics, Environmental or Civil Engineering, or Computer Science. If Computer Science is the goal, list it first: admitted students cannot confirm into it later if they applied under another major.',
+     'Chosen on the Common App (Jan 1): Environmental Science as the intended major, with Mathematics & Computing as the additional major, both in the College of Sciences. Georgia Tech does not admit to a specific major, but it reads the application for interest in and preparation for the one listed. Admitted students cannot confirm into Computer Science later if they applied under another major.',
      [['Common App personal essay (no Georgia Tech supplement)', '650 words'],
       ['Optional Common App sections: Responsibilities and Circumstances; Additional Information', 'Optional']],
      ['Test scores: self-report in the Common App or the admission portal by Jan 22. Official scores are needed only if enrolling (SAT code 5248).',
@@ -554,7 +555,7 @@ US = [
       ('Major selection', 'https://admission.gatech.edu/first-year/major-selection'),
       ('Computer Science restriction (major confirmation)', 'https://admission.gatech.edu/first-year/major-confirmation'),
       ('Application fee', 'https://exceptionalgrad.com/georgia-tech-supplemental-essays/')],
-     extra_check=['Add Georgia Tech to the Common App and select Regular Decision, Fall 2027', 'Choose the intended major and a second major of interest', 'Ask the counselor to send the transcript and school documents by Jan 22'],
+     extra_check=['Add Georgia Tech to the Common App and select Regular Decision, Fall 2027', 'Ask the counselor to send the transcript and school documents by Jan 22'],
      essay_note='Georgia Tech details checked Dec 23, 2026.'),
 ]
 
@@ -670,8 +671,7 @@ TIMELINE = [
   {'d': '2027-06-01', 'c': 'ca', 't': 'OUAC', 's': 'accept an Ontario offer', 'lvl': 1},
   {'d': '2026-11-28', 'c': 'us', 't': 'UC', 's': 'submitted', 'lvl': 5},
   {'d': '2026-12-15', 'c': 'us', 't': 'Columbia', 's': 'ED deferred', 'lvl': 4},
-  {'d': '2027-01-01', 'c': 'us', 't': '5 schools', 's': 'due Jan 1–2', 'lvl': 3},
-  {'d': '2027-01-04', 'c': 'us', 't': '11 schools', 's': 'due Jan 4–6', 'lvl': 2},
+  {'d': '2027-01-02', 'c': 'us', 't': 'All U.S. schools', 's': 'submitted', 'lvl': 3},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia', 's': 'update letter due', 'lvl': 1},
   {'d': '2027-02-15', 'c': 'us', 't': 'Northeastern', 's': 'EA decision by', 'lvl': 1},
   {'d': '2027-03-24', 'c': 'us', 't': 'Decisions', 's': 'late March to early April', 'lvl': 1},
@@ -680,13 +680,9 @@ TIMELINE = [
 
 # Open items only; the page sorts them by date and hides past ones. Delete an item once it is done.
 NEXT_UP = [
-  {'d': '2026-12-30', 'c': 'us', 't': 'Caltech: send SAT scores (must be in before Dec 31) and ask for the STEM teacher letter', 'href': 'caltech.html'},
-  {'d': '2026-12-31', 'c': 'us', 't': 'Princeton (due Jan 1): upload the graded paper, order the SAT report (code 2672), submit', 'href': 'princeton.html'},
-  {'d': '2026-12-31', 'c': 'us', 't': 'Dartmouth (due Jan 1): submit; peer recommendation encouraged', 'href': 'dartmouth.html'},
-  {'d': '2027-01-02', 'c': 'us', 't': 'Submit Yale, Cornell and Johns Hopkins', 'href': 'us.html'},
-  {'d': '2027-01-04', 'c': 'us', 't': 'Submit MIT (own portal), Duke, CMU, Rice, UChicago, Northwestern and Caltech', 'href': 'us.html'},
-  {'d': '2027-01-05', 'c': 'us', 't': 'Submit Brown, Penn and Stanford', 'href': 'us.html'},
-  {'d': '2027-01-06', 'c': 'us', 't': 'Submit Georgia Tech', 'href': 'gatech.html'},
+  {'d': '2027-01-05', 'c': 'us', 't': 'School reopens: ask the counselor about mid-year reports, and send Princeton the graded-paper grade record if it was not included', 'href': 'princeton.html'},
+  {'d': '2027-01-08', 'c': 'us', 't': 'Check every applicant portal for missing items (scores, letters, transcript)', 'href': 'us.html'},
+  {'d': '2027-01-10', 'c': 'us', 't': 'Caltech: remaining materials (SAT scores, both teacher letters)', 'href': 'caltech.html'},
   {'d': '2027-01-10', 'c': 'us', 't': 'UChicago video profile (optional)', 'href': 'uchicago.html'},
   {'d': '2027-01-15', 'c': 'us', 't': 'Columbia letter of continued interest (upload in status portal)', 'href': 'columbia.html'},
   {'d': '2027-01-15', 'c': 'ca', 't': 'U of T Engineering final deadline: confirm the portal shows all three pending documents', 'href': 'uoft.html'},
@@ -767,9 +763,32 @@ for _s in US:
         _s['sections'][-1]['check'] = GENERIC_US_CHECK[2:4] + GENERIC_US_CHECK[5:]
 
 
-# Georgia Tech has no supplement, so drop the generic supplement and major-choice items
+# Everything else: all submitted as of Jan 2, 2027. Exact dates were not recorded.
+# Follow-ups that stay open after submitting, by school.
+AFTER = {
+    'princeton': ['After school reopens Jan 5: send the graded-paper grade confirmation through the applicant portal'],
+    'dartmouth': ['Peer recommendation received (encouraged, not required)'],
+    'cornell': ['Recommendations and mid-year grades in by Jan 19'],
+    'cmu': ['Counselor has sent the paper CMU School Report and Counselor Recommendation forms'],
+    'rice': ['Request the Rice interview'],
+    'uchicago': ['Record the video profile by Jan 10 (optional)'],
+    'caltech': ['SAT scores received', 'STEM and humanities teacher letters received by Jan 10'],
+    'gatech': ['Transcript and school documents in by Jan 22', 'SAT scores self-reported by Jan 22'],
+}
+for _s in US:
+    if _s.get('status') != 'Submitted':
+        _s['status'] = 'Submitted'
+        _s['summary'] = f"Submitted (Regular Decision, deadline {_s['deadline']}). " + _s['summary'].replace(f"Regular Decision is due {_s['deadline']}; ", '', 1)
+        _s['summary'] = re.sub(r'(?<=\)\. )[a-z]', lambda m: m.group().upper(), _s['summary'], count=1)
+        _s['facts'].insert(0, ('Status', 'Submitted'))
+        _where = 'the MIT portal' if _s['slug'] == 'mit' else 'the Common App'
+        _s['sections'].insert(0, {'h': 'After submitting', 'list': [
+            f'Submitted through {_where}, Regular Decision. Keep the confirmation email.',
+            f"Watch for {_s['short']} applicant portal messages by email; missing items, requests and the decision show up there. Check spam folders too."]})
+        _s['sections'][-1]['check'] = AFTER.get(_s['slug'], []) + (GENERIC_US_CHECK[2:4] if _s['slug'] not in ('caltech', 'gatech') else []) + GENERIC_US_CHECK[5:]
+
+
+# Georgia Tech has no supplement
 for _s in US:
     if _s['slug'] == 'gatech':
-        _s['sections'][1]['h'] = 'Essays'
-        _s['sections'][-1]['check'] = [c for c in _s['sections'][-1]['check'] if c not in GENERIC_US_CHECK[:3]]
-        _s['sections'][-1]['check'].insert(3, 'Self-report SAT scores by Jan 22')
+        next(x for x in _s['sections'] if x['h'] == 'Supplemental essays')['h'] = 'Essays'
